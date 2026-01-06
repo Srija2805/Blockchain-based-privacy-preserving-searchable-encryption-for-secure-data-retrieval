@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Security — Portal</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent:#3ba4da;
+      --accent-2:#1f6f9a;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --bg-dark:#0b1120;
+      --glass:rgba(255,255,255,0.08);
+      --radius:14px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body {
+      height:100%;
+      font-family:'Inter',sans-serif;
+      color:var(--text);
+      background:
+        linear-gradient(rgba(2,6,23,0.9), rgba(15,23,42,0.95)),
+        url("WebContent/images/bc1 - Copy.jpg");
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .page {
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    header {
+      width:100%;
+      max-width:1100px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:22px 28px;
+      position:relative;
+      z-index:10;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo {
+      width:50px;
+      height:50px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:20px;
+      box-shadow:0 6px 18px rgba(59,164,218,0.3);
+    }
+
+    .brand h1 {
+      font-size:20px;
+      color:white;
+      letter-spacing:0.5px;
+    }
+
+    nav ul {
+      display:flex;
+      gap:16px;
+      list-style:none;
+    }
+
+    nav a {
+      color:var(--text);
+      text-decoration:none;
+      font-weight:500;
+      padding:10px 16px;
+      border-radius:10px;
+      transition:all 0.2s ease;
+    }
+
+    nav a:hover {
+      background:var(--glass);
+      transform:translateY(-2px);
+      color:white;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width:850px;
+      margin:80px 20px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:var(--radius);
+      backdrop-filter:blur(12px);
+      padding:40px 32px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.5);
+      text-align:center;
+      animation:fadeIn 0.8s ease;
+    }
+
+    .hero h2 {
+      font-size:28px;
+      margin-bottom:12px;
+      color:white;
+    }
+
+    .hero p {
+      color:var(--muted);
+      font-size:16px;
+      margin-bottom:32px;
+    }
+
+    .links-grid {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:14px;
+    }
+
+    .pill {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      text-decoration:none;
+      padding:10px 22px;
+      font-weight:600;
+      border-radius:999px;
+      transition:all 0.25s ease;
+      box-shadow:0 6px 18px rgba(31,111,154,0.25);
+    }
+
+    .pill:hover {
+      transform:translateY(-3px) scale(1.05);
+      box-shadow:0 8px 22px rgba(59,164,218,0.35);
+    }
+
+    footer {
+      margin-top:auto;
+      padding:20px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* Mobile */
+    .hamburger {
+      display:none;
+      background:none;
+      border:none;
+      color:white;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    @media (max-width:880px){
+      nav ul {
+        flex-direction:column;
+        position:absolute;
+        top:70px;
+        right:20px;
+        background:rgba(15,23,42,0.95);
+        backdrop-filter:blur(10px);
+        border:1px solid rgba(255,255,255,0.08);
+        border-radius:12px;
+        width:220px;
+        padding:10px;
+        display:none;
+      }
+      nav ul.open {display:block;}
+      .hamburger{display:block}
+      nav a{display:block;padding:10px 12px;border-radius:8px;}
+      nav a:hover{background:rgba(255,255,255,0.06)}
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>Security Portal</h1>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">Secure Data Gateway</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="hamburger" id="hamburger">☰</button>
+        <ul id="navList">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="adminlogin.html">CSP Login</a></li>
+          <li><a href="Authority.jsp">Registry Authority</a></li>
+          <li><a href="Dataownerlogin.jsp">Data Owner</a></li>
+          <li><a href="login.html">User</a></li>
+          <li><a href="Searchfile.jsp">Search</a></li>
+          <li><a href="attacker.jsp">Attacker</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2>Welcome to the Security Portal</h2>
+        <p>Choose your role to continue. This secure platform connects cloud providers, registry authorities, data owners, and users through an encrypted gateway.</p>
+
+        <div class="links-grid">
+          <a class="pill" href="Dataownerlogin.jsp">Data Owner Login</a>
+          <a class="pill" href="adminlogin.html">CSP Login</a>
+          <a class="pill" href="login.html">User Login</a>
+          <a class="pill" href="Searchfile.jsp">Search Files</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Security Portal — All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const hamburger = document.getElementById('hamburger');
+    const navList = document.getElementById('navList');
+
+    hamburger.addEventListener('click', () => {
+      navList.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navList.contains(e.target) && !hamburger.contains(e.target)) {
+        navList.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
